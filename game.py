@@ -3,6 +3,7 @@ from pygame import Vector2
 from random import randrange
 import config
 import pygame.freetype
+from utils import log_session
 
 def save_high_score(high_score):
     try:
@@ -20,9 +21,10 @@ def load_high_score():
 
 pygame.init()
 pygame.mixer.init()
+log_session("Snake Game")
 
 try:
-    extend_sound = pygame.mixer.Sound("audio/pop.mp3")
+    extend_sound = pygame.mixer.Sound("audio/gulp.mp3")
     pygame.mixer.music.load("audio/bg_sound.mp3")
     pygame.mixer.music.set_volume(0.1)
     pygame.mixer.music.play(-1)  # -1 means loop indefinitely
